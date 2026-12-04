@@ -33,9 +33,10 @@ def main() -> int:
         )
         return 1
 
-    output_dir = os.environ.get("OUTPUT_DIR", "/output")
+    output_dir = os.environ.get(
+        "MAKEFUN_OUTPUT_DIR", os.environ.get("OUTPUT_DIR", "/output")
+    )
     os.makedirs(output_dir, mode=0o755, exist_ok=True)
-    os.chmod(output_dir, 0o755)  # makedirs mode is masked by umask; enforce it
 
     output_path = os.path.join(output_dir, "entry.txt")
     with open(output_path, "w", encoding="utf-8") as f:
